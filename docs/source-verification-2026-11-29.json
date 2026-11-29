@@ -1,0 +1,434 @@
+{
+  "checked_at": "2026-11-29T16:52:51.131299+00:00",
+  "sources": [
+    {
+      "source": "Actuarial Society of Kenya",
+      "status": "listings",
+      "count": 1,
+      "error": null,
+      "seconds": 2.58,
+      "descriptions": [
+        {
+          "url": "https://www.actuarieskenya.or.ke/careers/head-of-technical-affairs",
+          "title": "Head of Technical Affairs",
+          "method": "detail request",
+          "description_chars": 2289,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://www.actuarieskenya.or.ke/careers/head-of-technical-affairs"
+      ]
+    },
+    {
+      "source": "Octagon Africa",
+      "status": "listings",
+      "count": 5,
+      "error": null,
+      "seconds": 3.73,
+      "descriptions": [
+        {
+          "url": "https://www.octagonafrica.com/join-our-team/hrbp-talent-learning/",
+          "title": "Human Resources Business Partner \u2013 Talent & Learning",
+          "method": "detail request",
+          "description_chars": 6114,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://www.octagonafrica.com/join-our-team/hrbp-talent-learning/",
+        "https://www.octagonafrica.com/join-our-team/business-development-manager-2/",
+        "https://www.octagonafrica.com/join-our-team/business-development-executive/"
+      ]
+    },
+    {
+      "source": "Jubilee Insurance",
+      "status": "listings",
+      "count": 2,
+      "error": null,
+      "seconds": 3.54,
+      "descriptions": [
+        {
+          "url": "https://jubileeinsurance.com/ke/career/sales-intern/",
+          "title": "Sales Intern",
+          "method": "detail request",
+          "description_chars": 415,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://jubileeinsurance.com/ke/career/sales-intern/",
+        "https://jubileeinsurance.com/ke/career/sales-manager/"
+      ]
+    },
+    {
+      "source": "ACTSERV",
+      "status": "empty",
+      "count": 0,
+      "error": null,
+      "seconds": 1.27,
+      "descriptions": [],
+      "sample_urls": []
+    },
+    {
+      "source": "Zamara",
+      "status": "empty",
+      "count": 0,
+      "error": null,
+      "seconds": 1.35,
+      "descriptions": [],
+      "sample_urls": []
+    },
+    {
+      "source": "Retirement Benefits Authority",
+      "status": "empty",
+      "count": 0,
+      "error": null,
+      "seconds": 0.49,
+      "descriptions": [],
+      "sample_urls": []
+    },
+    {
+      "source": "Capital Markets Authority",
+      "status": "empty",
+      "count": 0,
+      "error": null,
+      "seconds": 2.17,
+      "descriptions": [],
+      "sample_urls": []
+    },
+    {
+      "source": "JobWebKenya",
+      "status": "listings",
+      "count": 10,
+      "error": null,
+      "seconds": 3.49,
+      "descriptions": [
+        {
+          "url": "https://jobwebkenya.com/jobs/esg-officer-caritas-mfb/",
+          "title": "ESG Officer at Caritas MFB",
+          "method": "detail request",
+          "description_chars": 3174,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://jobwebkenya.com/jobs/sales-marketing-lead-fahari-aviation-ltd-kenya-airways/",
+        "https://jobwebkenya.com/jobs/pupillage-programme-kenya-revenue-authority-kra/",
+        "https://jobwebkenya.com/jobs/esg-officer-caritas-mfb/"
+      ]
+    },
+    {
+      "source": "Corporate Staffing",
+      "status": "listings",
+      "count": 80,
+      "error": null,
+      "seconds": 4.93,
+      "descriptions": [
+        {
+          "url": "https://www.corporatestaffing.co.ke/job/business-systems-analyst-job-britam/",
+          "title": "Business Systems Analyst Job Britam",
+          "method": "detail request",
+          "description_chars": 2767,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://www.corporatestaffing.co.ke/job/technical-delivery-lead-job-britam/",
+        "https://www.corporatestaffing.co.ke/job/assistant-manager-specialty-job-britam/",
+        "https://www.corporatestaffing.co.ke/job/corporate-ke-sales-executive-job-britam/"
+      ]
+    },
+    {
+      "source": "Career Point Kenya",
+      "status": "listings",
+      "count": 30,
+      "error": null,
+      "seconds": 3.31,
+      "descriptions": [
+        {
+          "url": "https://www.careerpointkenya.co.ke/2026/08/21/institutional-governance-regulatory-specialist-job-ires/",
+          "title": "Institutional, Governance & Regulatory Specialist Job IRES",
+          "method": "detail request",
+          "description_chars": 4326,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://www.careerpointkenya.co.ke/2026/11/27/customer-service-representative-job-sportpesa-ke/",
+        "https://www.careerpointkenya.co.ke/2026/11/18/sports-coordinator-ngo-job-cfk-africa/",
+        "https://www.careerpointkenya.co.ke/2026/11/18/audit-assistant-job-sportpesa/"
+      ]
+    },
+    {
+      "source": "Jobs in Kenya",
+      "status": "listings",
+      "count": 50,
+      "error": null,
+      "seconds": 3.97,
+      "descriptions": [
+        {
+          "url": "https://www.jobsinkenya.co.ke/job/it-officer-software-development-digital-transformation/",
+          "title": "IT OFFICER \u2013 SOFTWARE DEVELOPMENT & DIGITAL TRANSFORMATION",
+          "method": "detail request",
+          "description_chars": 6107,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://www.jobsinkenya.co.ke/job/it-officer-software-development-digital-transformation/",
+        "https://www.jobsinkenya.co.ke/job/casework-bip-reviewer-kakuma/",
+        "https://www.jobsinkenya.co.ke/job/business-development-officer-2/"
+      ]
+    },
+    {
+      "source": "MyJobMag",
+      "status": "listings",
+      "count": 223,
+      "error": null,
+      "seconds": 20.1,
+      "descriptions": [
+        {
+          "url": "https://www.myjobmag.co.ke/job/finance-officer-mwalimu-asset-management-limited",
+          "title": "Finance Officer at Mwalimu Asset Management Limited",
+          "method": "detail request",
+          "description_chars": 2090,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://www.myjobmag.co.ke/job/social-media-strategist-content-creator-scarlet-hub",
+        "https://www.myjobmag.co.ke/job/graduate-teachers-for-senior-school-various-subject-combinations-international-fellowship-kenya",
+        "https://www.myjobmag.co.ke/job/agronomist-vert-1"
+      ]
+    },
+    {
+      "source": "BrighterMonday",
+      "status": "listings",
+      "count": 89,
+      "error": null,
+      "seconds": 9.23,
+      "descriptions": [
+        {
+          "url": "https://www.brightermonday.co.ke/listings/actuarial-assistant-gmge98",
+          "title": "ACTUARIAL ASSISTANT",
+          "method": "detail request",
+          "description_chars": 3586,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://www.brightermonday.co.ke/listings/actuarial-assistant-gmge98",
+        "https://www.brightermonday.co.ke/listings/internship-program-actuarial-science-j6rj0g",
+        "https://www.brightermonday.co.ke/listings/internship-program-actuarial-science-er5079"
+      ]
+    },
+    {
+      "source": "BrighterMonday Uganda",
+      "status": "listings",
+      "count": 35,
+      "error": null,
+      "seconds": 5.53,
+      "descriptions": [
+        {
+          "url": "https://www.brightermonday.co.ug/listings/quality-assurance-officer-underwriting-84jvj0",
+          "title": "Quality Assurance Officer - Underwriting",
+          "method": "detail request",
+          "description_chars": 6432,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://www.brightermonday.co.ug/listings/senior-analyst-customer-value-managementmarketing-4nzkdv",
+        "https://www.brightermonday.co.ug/listings/quality-assurance-officer-underwriting-84jvj0",
+        "https://www.brightermonday.co.ug/listings/investment-analyst-gwvg0n"
+      ]
+    },
+    {
+      "source": "CampusBiz",
+      "status": "listings",
+      "count": 19,
+      "error": null,
+      "seconds": 12.25,
+      "descriptions": [
+        {
+          "url": "https://campusbiz.co.ke/careers/vacancy/968728-teau-finance-intern-attachee-kitengela/",
+          "title": "Finance Intern / Attachee at \u200bThe East African University",
+          "method": "detail request",
+          "description_chars": 452,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://campusbiz.co.ke/careers/vacancy/968728-teau-finance-intern-attachee-kitengela/",
+        "https://campusbiz.co.ke/careers/vacancy/986629-hemingways-graduate-management-trainee-program/",
+        "https://campusbiz.co.ke/careers/vacancy/986656-hemingways-culinary-apprentice-program-2027/"
+      ]
+    },
+    {
+      "source": "ICPAK",
+      "status": "listings",
+      "count": 20,
+      "error": null,
+      "seconds": 4.12,
+      "descriptions": [
+        {
+          "url": "https://www.brightermonday.co.ke/listings/invoicing-clerk-gm95zk",
+          "title": "INVOICING CLERK",
+          "method": "detail request",
+          "description_chars": 606,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://www.brightermonday.co.ke/listings/invoicing-clerk-gm95zk",
+        "https://www.brightermonday.co.ke/listings/senior-internal-audit-risk-management-officer-ufaa-n9drkg",
+        "https://www.brightermonday.co.ke/listings/branch-manager-marigat-j6j80d"
+      ]
+    },
+    {
+      "source": "Madison Insurance",
+      "status": "listings",
+      "count": 3,
+      "error": null,
+      "seconds": 5.43,
+      "descriptions": [
+        {
+          "url": "https://www.madison.co.ke/careers/assistant-portfolio-manager/",
+          "title": "ASSISTANT PORFOLIO MANAGER",
+          "method": "detail request",
+          "description_chars": 4574,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://www.madison.co.ke/careers/assistant-portfolio-manager/",
+        "https://www.madison.co.ke/careers/management-accountant/",
+        "https://www.madison.co.ke/careers/partnership-development-team-leaders/"
+      ]
+    },
+    {
+      "source": "NCBA Group",
+      "status": "listings",
+      "count": 1,
+      "error": null,
+      "seconds": 3.33,
+      "descriptions": [
+        {
+          "url": "https://ncbagroup.com/blog/job/legal-counsel-2/",
+          "title": "Legal Counsel",
+          "method": "detail request",
+          "description_chars": 1536,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://ncbagroup.com/blog/job/legal-counsel-2/"
+      ]
+    },
+    {
+      "source": "Remotive",
+      "status": "listings",
+      "count": 16,
+      "error": null,
+      "seconds": 5.57,
+      "descriptions": [
+        {
+          "url": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495",
+          "title": "Remote Office Assistant",
+          "method": "inline API description",
+          "description_chars": 4816,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://remotive.com/remote-jobs/customer-service/produktspezialist-in-german-speaking-2091212",
+        "https://remotive.com/remote-jobs/software-development/wordpress-theme-plugin-developer-2091179",
+        "https://remotive.com/remote-jobs/all-others/content-reviewer-united-states-2091177"
+      ]
+    },
+    {
+      "source": "Himalayas",
+      "status": "listings",
+      "count": 20,
+      "error": null,
+      "seconds": 0.9,
+      "descriptions": [
+        {
+          "url": "https://himalayas.app/companies/inv/jobs/science-specialist-fluent-in-spanish-spain-ai-trainer",
+          "title": "Science Specialist (Fluent in Spanish \u2013 Spain) \u2013 AI Trainer",
+          "method": "inline API description",
+          "description_chars": 2119,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://himalayas.app/companies/wevote/jobs/talent-acquisition-project-manager",
+        "https://himalayas.app/companies/inv/jobs/science-specialist-fluent-in-spanish-spain-ai-trainer",
+        "https://himalayas.app/companies/inv/jobs/customer-support-agent-fluent-in-spanish-freelance-project"
+      ]
+    },
+    {
+      "source": "RemoteOK",
+      "status": "listings",
+      "count": 100,
+      "error": null,
+      "seconds": 3.04,
+      "descriptions": [
+        {
+          "url": "https://remoteOK.com/remote-jobs/remote-logistics-analyst-vultr-1138240",
+          "title": "Logistics Analyst",
+          "method": "inline API description",
+          "description_chars": 5768,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://remoteOK.com/remote-jobs/remote-appointment-setter-convertros-1138257",
+        "https://remoteOK.com/remote-jobs/remote-senior-account-manager-environmental-analytical-services-sgs-1138256",
+        "https://remoteOK.com/remote-jobs/remote-clinical-account-executive-oncology-charlotte-nc-abbvie-1138255"
+      ]
+    },
+    {
+      "source": "Jobicy",
+      "status": "listings",
+      "count": 98,
+      "error": null,
+      "seconds": 4.1,
+      "descriptions": [
+        {
+          "url": "https://jobicy.com/jobs/164864-accounts-payable-receivable-associate",
+          "title": "Accounts Payable/Receivable Associate",
+          "method": "inline API description",
+          "description_chars": 3567,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://jobicy.com/jobs/164886-senior-treasury-product-control-analyst",
+        "https://jobicy.com/jobs/164878-credit-model-validation-manager-2",
+        "https://jobicy.com/jobs/164865-associate-director-fp-a-industrial-manufacturing-distribution-private-equity-advisory"
+      ]
+    },
+    {
+      "source": "Oliver Wyman",
+      "status": "listings",
+      "count": 2,
+      "error": null,
+      "seconds": 1.69,
+      "descriptions": [
+        {
+          "url": "https://jobs.lever.co/oliverwyman/e33b4189-d112-401e-affe-85fba0114eb4",
+          "title": "Account Executive",
+          "method": "inline API description",
+          "description_chars": 821,
+          "ok": true
+        }
+      ],
+      "sample_urls": [
+        "https://jobs.lever.co/oliverwyman/e33b4189-d112-401e-affe-85fba0114eb4",
+        "https://jobs.lever.co/oliverwyman/ed3d35a4-f476-4583-90bc-a6432422dee0"
+      ]
+    }
+  ]
+}

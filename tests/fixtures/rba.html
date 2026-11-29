@@ -1,0 +1,48 @@
+<table class="table striped hovered" id="dataTables-1" width="100%">
+<thead>
+<tr>
+<th class="text-center" colspan="7" style="color:#F00"><div id="msg"></div></th>
+</tr>
+<tr>
+<th class="text-left" width="5%">ID</th>
+<th class="text-left">Job Title</th>
+<th class="text-left" width="10%">Ref. No.</th>
+<th class="text-left" width="30%">Employment Terms</th>
+<th class="text-left" width="10%">Positions</th>
+<th class="text-left" width="20%">Deadline</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+<tfoot>
+<tr>
+<th class="text-left" colspan="6"> </th>
+</tr>
+</tfoot>
+</table>
+<script>
+	$(function()
+	{
+		var dataSet = [];
+        $('#dataTables-1').dataTable(
+			{
+				"bProcessing": true,
+				"data": dataSet,
+				"searching": false,
+				//"iDisplayLength": all,
+				"bPaginate": false,
+				"info":     false
+			}
+		);
+		$('#dataTables-1 tbody').on( 'click', 'tr', function ()
+			{
+				var data = $('#dataTables-1').DataTable().row(this).data();
+				var NeedsID = data[2];
+				var URLI = '/site/jobdescription?id='+NeedsID;
+
+				NeedsID = NeedsID.replace(/['"]+/g, '');
+				location.href = URLI;
+			}
+		);
+	});
+</script>
