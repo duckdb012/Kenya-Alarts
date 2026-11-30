@@ -307,7 +307,7 @@ def _jobs_from_rss(
             content = entry.content[0].value
         description = _text_from_html(content or summary)[:MAX_DESCRIPTION_CHARS]
         deadline = parse_deadline(description)
-        published = getattr(entry, "published", None) or getattr(entry, "updated", None)
+        published = getattr(entry, "published", None)
         jobs.append(
             Job(
                 title=title,
@@ -408,6 +408,11 @@ def _anchor_jobs(
             context = text
 
         deadline = parse_deadline(context)
+        time_tag = ctx_node.find("time")
+        published = time_tag.get("datetime") or time_tag.get_text(" ", strip=True) if time_tag else None
+        if not published:
+            age = re.search(r"\b(?:\d+|one|two|a|an)\s+(?:days?|weeks?|months?|years?|hours?)\s+ago\b|\byesterday\b|\bposted today\b", context, re.I)
+            published = age[0] if age else None
         jobs.append(
             Job(
                 title=title,
@@ -415,6 +420,7 @@ def _anchor_jobs(
                 source=source,
                 company=_guess_company_from_context(title, context),
                 snippet=context[:500],
+                published=published,
                 location=_guess_location(context),
                 deadline_raw=deadline.isoformat() if deadline else None,
                 region=region,
@@ -446,7 +452,7 @@ def _search_pages(
             log.warning("%s page failed %s: %s", source, url, exc)
             continue
         batch = _anchor_jobs(html, url, source, predicate, region=region, priority=priority)
-        if not batch and not re.search(r"no (?:matching |current |open )?(?:jobs|vacancies|positions)|0 jobs", html, re.I):
+        if not batch and not re.search(r"no (?:matching |current |open |available )?(?:jobs|vacancies|positions|results)|0 (?:jobs|results)|could(?:n.t| not) find|no jobs (?:found|match)|no results found", _strip_html(html), re.I):
             errors.append(f"{url} (listing structure unrecognised)")
         for job in batch:
             if job.url in seen:
@@ -531,8 +537,6 @@ def fetch_myjobmag() -> tuple[list[Job], Optional[str]]:
 
     jobs, errors = _search_pages(urls, "MyJobMag", pred)
     log.info("MyJobMag: %d raw items (%d page errors)", len(jobs), len(errors))
-    if not jobs:
-        return [], f"MyJobMag scan returned 0 listings — check HTML structure ({errors[:1]})"
     return jobs, f"{len(errors)} listing page(s) failed: {errors[0]}" if errors else None
 
 
@@ -546,8 +550,6 @@ def fetch_brightermonday() -> tuple[list[Job], Optional[str]]:
 
     jobs, errors = _search_pages(urls, "BrighterMonday", pred)
     log.info("BrighterMonday: %d raw items (%d page errors)", len(jobs), len(errors))
-    if not jobs:
-        return [], f"BrighterMonday scan returned 0 listings — check HTML structure ({errors[:1]})"
     return jobs, f"{len(errors)} listing page(s) failed: {errors[0]}" if errors else None
 
 
@@ -563,8 +565,6 @@ def fetch_brightermonday_uganda() -> tuple[list[Job], Optional[str]]:
         urls, "BrighterMonday Uganda", pred, region="east_africa", priority=40
     )
     log.info("BrighterMonday Uganda: %d raw items (%d page errors)", len(jobs), len(errors))
-    if not jobs:
-        return [], "BrighterMonday Uganda returned 0 listings — check HTML structure"
     return jobs, f"{len(errors)} listing page(s) failed: {errors[0]}" if errors else None
 
 
@@ -628,26 +628,6 @@ def fetch_campusbiz() -> tuple[list[Job], Optional[str]]:
     return jobs, f"{len(errors)} listing page(s) failed: {errors[0]}" if errors else None
 
 
-def fetch_icpak() -> tuple[list[Job], Optional[str]]:
-    """ICPAK's dashboard proxies BrighterMonday finance listings."""
-    try:
-        url = "https://www.icpak.com/jobs/"
-        html = _get(url).text
-
-        def pred(u: str) -> bool:
-            p = urlparse(u)
-            return "/listings/" in p.path and "brightermonday" in p.netloc
-
-        jobs = _anchor_jobs(html, url, "ICPAK", pred, priority=60)
-        for job in jobs:
-            job.title = re.sub(r"\s+in\s+[A-Za-z .'-]+$", "", job.title).strip()
-        log.info("ICPAK: %d raw items", len(jobs))
-        if not jobs:
-            return [], "ICPAK scan returned 0 listings — check HTML structure"
-        return jobs, None
-    except Exception as exc:  # noqa: BLE001
-        log.exception("ICPAK failed")
-        return [], f"ICPAK scan failed — {exc}"
 
 
 # ---------------------------------------------------------------------------
@@ -1007,7 +987,7 @@ def _ats_greenhouse(token: str, name: str) -> tuple[list[Job], Optional[str]]:
                     company=name,
                     description=item.get("content", ""),
                     location=location,
-                    published=item.get("updated_at"),
+                    published=item.get("first_published"),
                     priority=15,
                 )
             )
@@ -1198,7 +1178,6 @@ SOURCE_SPECS: list[SourceSpec] = [
     SourceSpec("BrighterMonday", fetch_brightermonday, "kenya", 50),
     SourceSpec("BrighterMonday Uganda", fetch_brightermonday_uganda, "east_africa", 40),
     SourceSpec("CampusBiz", fetch_campusbiz, "kenya", 55),
-    SourceSpec("ICPAK", fetch_icpak, "kenya", 60),
     SourceSpec("Madison Insurance", fetch_madison, "kenya", 10),
     SourceSpec("NCBA Group", fetch_ncba, "kenya", 10),
     SourceSpec("Remotive", fetch_remotive, "global_remote", 30, False),

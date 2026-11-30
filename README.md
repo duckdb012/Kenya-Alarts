@@ -23,11 +23,11 @@ only when there is something worth reading:
 
 - **new** qualifying vacancies;
 - vacancies **closing within the next 3 calendar days**;
-- **source failures** that need attention.
+- a **complete scanner outage** that needs attention (with a brief, friendly notice).
 
-If nothing is new and no deadline is approaching, no email is sent. A quiet
-inbox means "nothing to report", not "the bot is dead" — failures always
-produce an email.
+If nothing is new and no deadline is approaching, no email is sent. Empty
+pension searches are normal. Individual source failures and technical exceptions
+stay in workflow logs and do not clutter the digest or trigger empty emails.
 
 Each digest is ordered **Pensions Consulting first**, then **Other Actuarial**,
 then **Actuarial-Adjacent**, and grouped by source inside each section. Pensions
@@ -189,11 +189,13 @@ Sent when any of these is true:
 
 1. at least one **new** qualifying vacancy;
 2. at least one vacancy **closing within 3 calendar days**;
-3. at least one **source failure** (including a source that unexpectedly
-   returns zero listings).
+3. a **complete source outage**, reported as a short human-readable notice.
+
+A source returning no vacancies is normal, including pensions searches. Partial
+source failures are logged for maintenance and do not appear in the email.
 
 Suppressed when there are no new vacancies, no approaching deadlines and no
-failures. There are no separate daily reminders or Sunday summaries.
+complete outages. There are no separate daily reminders or Sunday summaries.
 
 The 3-day window also covers the Friday→Monday gap: a Tuesday deadline seen on
 Friday is re-checked on Monday.
@@ -219,9 +221,10 @@ minutes; 09:00 is the intended time, not a guarantee.
 ### Automated sources — checked 29 November 2026
 
 The [machine-readable verification report](docs/source-verification-2026-11-29.json)
-records counts, sample URLs and description retrieval. All **23 configured
-sources** were checked: **19 returned listings**, **4 returned recognised empty
-states**, and **0 failed** in that run. A retrieved vacancy is not necessarily
+records counts, sample URLs and description retrieval. That historical check
+covered **23 sources**: **19 returned listings**, **4 returned recognised empty
+states**, and **0 failed** in that run. ICPAK has since been removed because it is
+accounting-focused; there are now **22 configured sources**. A retrieved vacancy is not necessarily
 eligible. One description sample per populated source was checked; API sources
 use their inline descriptions. This is a point-in-time check, not a guarantee.
 
@@ -242,7 +245,6 @@ use their inline descriptions. This is a point-in-time check, not a guarantee.
 | BrighterMonday | Job board | Kenya | HTML searches + JobPosting details | Listing + sample description verified | First page per query; eligibility assessed per vacancy |
 | BrighterMonday Uganda | Job board | East Africa | HTML searches + JobPosting details | Listing + sample description verified | Uganda-only roles excluded; remote scope must permit Kenya |
 | CampusBiz | Job board | Kenya | HTML listings/details | Listing + sample description verified | Many internships; excluded by rules |
-| ICPAK | Professional body | Kenya | HTML links to BrighterMonday | Listing + sample description verified | Mostly accounting; retained as secondary feed, duplicates possible |
 | Madison Insurance | Insurer | Kenya | Official HTML careers/details | Listing + sample description verified | Few openings; managerial roles excluded |
 | NCBA Group | Bank | Kenya | Official HTML /blog/job/ links | Listing + sample description verified | Few openings; current legal role excluded |
 | Remotive | Remote board | Global | Public JSON API | Listing + sample description verified | Restricted remote roles common; geography rules apply |
@@ -428,8 +430,12 @@ retain public descriptions, location, region, reference, URL aliases and
 `notified_at`, so later scans can reapply the eligibility rules. Existing records
 remain readable; missing fields are treated as unknown and shown for review.
 
-- Past deadlines are dropped. Undated listings stay in digests for 14 days
-  from first discovery. Records last seen more than 30 days ago are pruned;
+- Only vacancies with a verifiable posting date from the last **14 calendar
+  days** are emailed (exactly 14 days is included). Older postings are excluded
+  even with a future deadline. Unknown dates are excluded, not replaced with
+  the discovery date. The earliest known posting date is preserved across
+  duplicate listings and history. Past deadlines are also excluded.
+- Records last seen more than 30 days ago are pruned;
   malformed historical records are preserved for repair.
 - Eligible historical listings are carried into a digest even if absent from
   the latest source results, with **Availability unconfirmed** warnings. Their
@@ -491,6 +497,10 @@ Everything is in `filters.py`, grouped into clearly labelled sections:
   and Ashby.
 - Fuzu returned HTTP 403 during verification and is manual-only. No claim is
   made that it works from GitHub Actions.
+- Posting-date extraction covers ISO/RFC dates, Unix seconds/milliseconds,
+  public structured job data, HTML time tags and common relative age labels.
+  Date coverage varies by source; undated vacancies are omitted under the
+  strict freshness rule, even if they otherwise look relevant.
 - Deadline parsing covers common formats only; absence of a deadline does not
   mean the vacancy is open indefinitely.
 - A source listing is not proof an application is still accepted. Historical

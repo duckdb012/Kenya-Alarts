@@ -39,7 +39,7 @@ def _value(s: Optional[str]) -> str:
 
 def _meta_line(job: Job, today: date) -> str:
     bits = [
-        f"Location: {_value(job.location)}",
+        f"Posted: {_value(job.published)}",        f"Location: {_value(job.location)}",
         f"Mode: {_value(job.work_mode)}",
         f"Type: {_value(job.employment_type)}",
         f"Experience: {_value(job.experience)}",
@@ -134,23 +134,10 @@ def build_html(jobs: list[Job], warnings: list[str], today: date) -> str:
     ]
 
     if warnings:
-        parts.append(
-            "<div style='background:#fff8e6;border-left:4px solid #e6a800;"
-            "padding:8px 12px;margin:0 0 16px'>"
-            "<strong>Source warnings</strong>"
-            "<ul style='margin:6px 0 0 18px;padding:0'>"
-        )
-        parts.extend(f"<li>{_esc(w)}</li>" for w in warnings)
-        parts.append("</ul></div>")
+        parts.append("<p>The job search could not be completed this time. Please check the workflow run.</p>")
 
     if not jobs:
-        parts.append(
-            "<p>No qualifying vacancies were confirmed. See source warnings above.</p>"
-            if warnings else
-            "<p>No qualifying vacancies today. The scanner ran successfully — "
-            "you will only receive an email when there is something new, a "
-            "deadline is approaching, or a source needs attention.</p>"
-        )
+        parts.append("<p>No new qualifying vacancies posted within the last 14 days were confirmed.</p>")
     else:
         parts.extend(_render_section("Pensions Consulting", pensions, today))
         parts.extend(_render_section("Other Actuarial", core, today))

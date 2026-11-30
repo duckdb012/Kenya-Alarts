@@ -110,3 +110,20 @@ pensions-focused tests. The mocked dry-run confirms enrichment priority without
 sending email or writing state. Production state remains unchanged. Live source
 extraction was not rerun for this filtering/presentation update; the earlier
 source-verification report remains a dated snapshot.
+
+## Digest cleanup and publication freshness update
+
+ICPAK was removed from scanning and from historical digest candidates because
+its accounting-heavy proxy does not fit this search. There are now 22 active
+sources; the 23-source verification JSON is a historical snapshot. Empty
+searches are normal, partial failures remain in logs, and the email no longer
+contains technical exceptions. A complete outage gets a brief friendly notice.
+
+Only jobs posted within the last 14 days are included, even if their deadlines
+are later. Posting dates must be verifiable; first-seen dates never substitute
+for posting dates. The earliest known posting date is retained across duplicate
+boards and historical records. The email displays the posting date. Undated
+listings are excluded to enforce this preference.
+
+Validation: 170 automated tests passed, including 18 new posting-date, empty
+search, retired-source and quiet-digest checks. No email was resent.

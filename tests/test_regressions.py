@@ -17,7 +17,7 @@ TODAY = date(2026, 11, 29)
 def job(url='https://example.com/analyst', **kwargs):
     defaults = dict(title='Actuarial Analyst', source='Test', company='Insurer',
                     description='Perform actuarial valuations. One year of experience required.',
-                    location='Nairobi', deadline_raw='2026-12-01')
+                    location='Nairobi', deadline_raw='2026-12-01', published=TODAY.isoformat())
     defaults.update(kwargs)
     return Job(url=url, **defaults)
 

@@ -123,8 +123,8 @@ class PensionIntegrationTests(unittest.TestCase):
         self.assertIn('https://example.com/admin', state)
 
     def test_enrichment_budget_is_spent_on_pension_consulting_first(self):
-        other = Job('Actuarial Analyst', 'https://example.com/core', 'Test')
-        pension = Job('Pension Valuation Analyst', 'https://example.com/pension', 'Test')
+        other = Job('Actuarial Analyst', 'https://example.com/core', 'Test', published=TODAY.isoformat())
+        pension = Job('Pension Valuation Analyst', 'https://example.com/pension', 'Test', published=TODAY.isoformat())
         captured = []
         def enrich(jobs, limit):
             captured.extend(j.title for j in jobs[:limit])

@@ -41,7 +41,7 @@ class EmailRenderingTests(unittest.TestCase):
 
     def test_empty_digest_does_not_pretend_there_are_jobs(self):
         html = build_html([], [], self.today)
-        self.assertIn("No qualifying vacancies today", html)
+        self.assertIn("No new qualifying vacancies posted within the last 14 days", html)
 
     def test_core_section_precedes_adjacent(self):
         core = job()
@@ -67,10 +67,11 @@ class EmailRenderingTests(unittest.TestCase):
         html = build_html([j], [], self.today)
         self.assertIn("Closing soon", html)
 
-    def test_warnings_rendered(self):
+    def test_technical_warnings_are_not_rendered(self):
         html = build_html([], ["⚠️ Fuzu scan failed — 403"], self.today)
-        self.assertIn("Source warnings", html)
-        self.assertIn("Fuzu scan failed", html)
+        self.assertNotIn("Source warnings", html)
+        self.assertNotIn("Fuzu scan failed", html)
+        self.assertNotIn("403", html)
 
     def test_html_is_escaped(self):
         j = job(title="<script>alert(1)</script> Actuarial Analyst")

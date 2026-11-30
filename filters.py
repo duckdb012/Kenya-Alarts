@@ -1121,6 +1121,41 @@ def parse_deadline(text: str, today: Optional[date] = None) -> Optional[date]:
     return None
 
 
+def publication_date(value: str, today: Optional[date] = None) -> Optional[date]:
+    """Parse explicit posting dates and board age labels, never discovery dates."""
+    today = today or date.today()
+    if not isinstance(value, str) or not value.strip():
+        return None
+    text = value.strip()
+    low = normalize_text(text)
+    if low in ("today", "just now", "posted today") or re.fullmatch(r"(?:posted )?\d+ (?:minutes?|hours?) ago", low):
+        return today
+    if low in ("yesterday", "posted yesterday"):
+        return today - timedelta(days=1)
+    relative = re.fullmatch(r"(?:posted )?(?:about )?(\d+|a|an|one|two)\s+(days?|weeks?|months?|years?)\s+ago", low)
+    if relative:
+        n = {"a": 1, "an": 1, "one": 1, "two": 2}.get(relative[1])
+        n = int(relative[1]) if n is None else n
+        unit = relative[2].rstrip("s")
+        return today - timedelta(days=n * {"day": 1, "week": 7, "month": 30, "year": 365}[unit])
+    try:
+        if re.fullmatch(r"\d{10}|\d{13}", text):
+            from zoneinfo import ZoneInfo
+            timestamp = int(text) / (1000 if len(text) == 13 else 1)
+            return datetime.fromtimestamp(timestamp, ZoneInfo("Africa/Nairobi")).date()
+        # Require a year: do not silently assign this year to an old advert.
+        if not re.search(r"\b(?:19|20)\d{2}\b", text) and not re.match(r"(?:19|20)\d{2}-", text):
+            return None
+        from dateutil.parser import parse
+        parsed = parse(text, fuzzy=False)
+        if parsed.tzinfo:
+            from zoneinfo import ZoneInfo
+            parsed = parsed.astimezone(ZoneInfo("Africa/Nairobi"))
+        return parsed.date()
+    except (ValueError, TypeError, OverflowError, OSError):
+        return None
+
+
 def is_expired(deadline: Optional[date], first_seen: date, today: Optional[date] = None) -> bool:
     """Drop if past deadline, else drop if first_seen older than FRESHNESS_DAYS."""
     today = today or date.today()

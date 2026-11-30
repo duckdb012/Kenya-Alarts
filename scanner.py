@@ -40,6 +40,8 @@ from filters import (
     normalize_title_for_dedup,
     parse_deadline,
     parse_iso,
+    publication_date,
+    FRESHNESS_DAYS,
     prefilter_title,
 )
 from sources import (
@@ -213,6 +215,9 @@ def deduplicate(jobs: list[Job]) -> list[Job]:
         for name in ("company", "location", "deadline_raw", "reference"):
             if not getattr(winner, name):
                 setattr(winner, name, getattr(other, name))
+        dates = [d for d in (publication_date(winner.published or ""), publication_date(other.published or "")) if d]
+        if dates:
+            winner.published = min(dates).isoformat()
         winner.dedup_key = _dedup_key(winner)
         result[result.index(existing)] = winner
     return result
@@ -386,6 +391,41 @@ def filter_and_annotate(
     return matched, counters
 
 
+def select_recent_jobs(jobs: list[Job], state: dict, today: date) -> list[Job]:
+    """Only verified postings within 14 days belong in a digest."""
+    recent = []
+    for job in jobs:
+        if job.source == "ICPAK":
+            continue  # Retired feed, including its historical entries.
+        meta = state.get(job.url)
+        stored = meta.get("published") if isinstance(meta, dict) else None
+        dates = [d for d in (publication_date(job.published or "", today), publication_date(stored or "", today)) if d]
+        posted = min(dates) if dates else None
+        if posted is None:
+            # Only labelled posting dates/age labels, never random dates in job duties.
+            match = re.search(r"(?:date posted|posted on|published on)\s*:?\s*"
+                              r"((?:\d{4}-\d{2}-\d{2})|(?:[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4})|(?:\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4}))", job.text(), re.I)
+            if match:
+                posted = publication_date(match[1], today)
+        if posted is None:
+            log.info("SKIP unverified posting date: %s (%s)", job.title[:70], job.source)
+            continue
+        age = (today - posted).days
+        if not 0 <= age <= FRESHNESS_DAYS:
+            log.info("SKIP posting outside %d-day window: %s (%s)", FRESHNESS_DAYS, job.title[:70], posted)
+            continue
+        job.published = posted.isoformat()
+        recent.append(job)
+    return recent
+
+
+def email_attention(stats: dict) -> list[str]:
+    """Partial failures stay in logs; only a total outage needs an alert."""
+    if stats and all(s.get("error") and not s.get("count") for s in stats.values()):
+        return ["The job search could not be completed this time. Please check the workflow run."]
+    return []
+
+
 # ---------------------------------------------------------------------------
 # Presentation ordering
 # ---------------------------------------------------------------------------
@@ -502,6 +542,7 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     candidates = deduplicate(candidates)
     candidates = add_historical_jobs(candidates, state, observed_urls={j.url for j in raw})
+    candidates = select_recent_jobs(candidates, state, today)
     matched, counters = filter_and_annotate(candidates, state, today)
     matched = sort_jobs(matched)
     log.info(
@@ -512,9 +553,10 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     state = prune_state(state, today)
 
-    should_email, subject, new_jobs, closing = decide_email(matched, warnings, today)
+    attention = email_attention(stats)
+    should_email, subject, new_jobs, closing = decide_email(matched, attention, today)
 
-    html = build_html(matched, warnings, today)
+    html = build_html(matched, attention, today)
 
     if args.dry_run:
         log.info("DRY-RUN subject: %s", subject)

@@ -171,7 +171,7 @@ class DryRunTests(unittest.TestCase):
         before = state_path.read_text(encoding="utf-8")
 
         job = Job(title="Actuarial Analyst", url="https://example.com/new",
-                  source="Test", description="One year of experience required.")
+                  source="Test", description="One year of experience required.", published=date.today().isoformat())
 
         with mock.patch.object(scanner, "STATE_PATH", state_path), \
              mock.patch.object(scanner, "PREVIEW_PATH", tmp / "preview.html"), \
@@ -191,7 +191,7 @@ class DryRunTests(unittest.TestCase):
         state_path.write_text("{}", encoding="utf-8")
 
         job = Job(title="Actuarial Analyst", url="https://example.com/new",
-                  source="Test", description="One year of experience required.")
+                  source="Test", description="One year of experience required.", published=date.today().isoformat())
 
         with mock.patch.object(scanner, "STATE_PATH", state_path), \
              mock.patch.object(scanner, "PREVIEW_PATH", tmp / "preview.html"), \
