@@ -5,6 +5,12 @@ on:
     # 06:00 UTC = 09:00 EAT (UTC+3), Monday / Wednesday / Friday
     - cron: "0 6 * * 1,3,5"
   workflow_dispatch:
+    inputs:
+      send_email_now:
+        description: Send the current digest even without new vacancies
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -37,7 +43,7 @@ jobs:
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-        run: python scanner.py
+        run: python scanner.py ${{ github.event_name == 'workflow_dispatch' && inputs.send_email_now && '--send-now' || '' }}
 
       - name: Commit updated state.json
         run: |

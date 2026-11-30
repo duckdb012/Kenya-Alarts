@@ -487,6 +487,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Kenya actuarial job scanner")
     parser.add_argument("--dry-run", action="store_true",
                         help="no email and no state writes; writes digest-preview.html")
+    parser.add_argument("--send-now", action="store_true",
+                        help="manually send the current digest even without new jobs or reminders")
     parser.add_argument("--write-state", action="store_true",
                         help="with --dry-run, still update state.json")
     parser.add_argument("--no-enrich", action="store_true",
@@ -555,6 +557,10 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     attention = email_attention(stats)
     should_email, subject, new_jobs, closing = decide_email(matched, attention, today)
+
+    if args.send_now and not should_email:
+        should_email = True
+        subject = f"[Actuarial Jobs] current opportunities — {today.isoformat()} ({len(matched)} total)"
 
     html = build_html(matched, attention, today)
 

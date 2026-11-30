@@ -417,6 +417,10 @@ committed.
 ### 2. Test the workflow
 
 Actions → **Kenya Actuarial Job Scan (Mon/Wed/Fri)** → **Run workflow**.
+To explicitly request an email of the current results even when nothing is
+new or closing soon, enable **send_email_now**. This defaults to false.
+The CLI equivalent is `python3 scanner.py --send-now`; adding `--dry-run`
+still prevents email and production-state writes.
 
 The workflow runs the unit tests first, then the scanner, then commits
 `state.json` if it changed.

@@ -118,3 +118,27 @@ class QuietDigestTests(TestCase):
              patch.object(scanner, 'send_email') as send:
             self.assertEqual(scanner.main(['--no-enrich']), 0)
         send.assert_not_called()
+
+
+class ManualEmailTests(TestCase):
+    def test_send_now_overrides_suppression_but_dry_run_stays_safe(self):
+        import json
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        today = datetime.now(ZoneInfo('Africa/Nairobi')).date().isoformat()
+        for args, expected_calls in [(['--no-enrich'], 0), (['--no-enrich', '--send-now'], 1),
+                                     (['--dry-run', '--no-enrich', '--send-now'], 0)]:
+            with self.subTest(args=args), TemporaryDirectory() as tmp:
+                candidate = vacancy(today)
+                state_path = Path(tmp)/'state.json'
+                initial = json.dumps({candidate.url: {'title': candidate.title, 'source': 'Test',
+                                     'first_seen': today, 'published': today, 'notified_at': today}})
+                state_path.write_text(initial)
+                with patch.object(scanner, 'STATE_PATH', state_path), \
+                     patch.object(scanner, 'PREVIEW_PATH', Path(tmp)/'preview.html'), \
+                     patch.object(scanner, 'collect_jobs', return_value=([candidate], [], {})), \
+                     patch.object(scanner, 'send_email') as send:
+                    self.assertEqual(scanner.main(args), 0)
+                self.assertEqual(send.call_count, expected_calls)
+                if '--dry-run' in args:
+                    self.assertEqual(state_path.read_text(), initial)
